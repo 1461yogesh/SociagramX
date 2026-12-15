@@ -1,0 +1,116 @@
+/*
+ * SociagramX — profile page styles
+ * Page-specific layout rules live here.
+ * Shared tokens and common components are in ../../css/style.css where applicable.
+ */
+
+body[data-page="profile"] .main-column {
+    min-width: 0;
+}
+
+body[data-page="profile"] .page-heading {
+    margin-bottom: 1.25rem;
+}
+
+body[data-page="profile"] .content-card,
+body[data-page="profile"] .post-card,
+body[data-page="profile"] .composer {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body[data-page="profile"] .content-card:focus-within,
+body[data-page="profile"] .composer:focus-within {
+    border-color: #c9bfff;
+}
+
+@media (max-width: 740px) {
+    body[data-page="profile"] .page-heading {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Real profile data and responsive post grid */
+body[data-page="profile"] .profile-cover {
+    min-height: 150px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #7c5cff, #ec79b8 58%, #ffc987);
+    background-position: center;
+    background-size: cover;
+}
+
+body[data-page="profile"] .profile-summary > .avatar {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border: 4px solid var(--surface, #fff);
+    margin-top: -36px;
+    position: relative;
+}
+
+body[data-page="profile"] .profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+body[data-page="profile"] .profile-post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+}
+
+body[data-page="profile"] .profile-grid-item {
+    position: relative;
+    display: block;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--surface, #f1eff8);
+    color: inherit;
+    text-decoration: none;
+}
+
+body[data-page="profile"] .profile-grid-item > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 180ms ease;
+}
+
+body[data-page="profile"] .profile-grid-text {
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 14px;
+    height: 100%;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+}
+
+body[data-page="profile"] .profile-grid-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 18px 6px 8px;
+    color: #fff;
+    text-align: center;
+    font-size: .82rem;
+    font-weight: 700;
+    background: linear-gradient(transparent, rgba(10, 8, 18, .75));
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+body[data-page="profile"] .profile-grid-item:hover > img { transform: scale(1.035); }
+body[data-page="profile"] .profile-grid-item:hover .profile-grid-overlay,
+body[data-page="profile"] .profile-grid-item:focus-visible .profile-grid-overlay { opacity: 1; }
+
+@media (max-width: 560px) {
+    body[data-page="profile"] .profile-cover { min-height: 110px; }
+    body[data-page="profile"] .profile-summary > .avatar { width: 70px; height: 70px; }
+    body[data-page="profile"] .profile-post-grid { gap: 4px; }
+    body[data-page="profile"] .profile-grid-item { border-radius: 5px; }
+    body[data-page="profile"] .profile-grid-overlay { opacity: 1; font-size: .7rem; }
+}

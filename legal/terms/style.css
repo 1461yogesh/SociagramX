@@ -1,0 +1,36 @@
+/*
+ * SociagramX — legal/terms page styles
+ * Page-specific layout rules live here.
+ * Shared tokens and common components are in ../../css/style.css where applicable.
+ */
+
+body[data-page="legal/terms"] .main-column {
+    min-width: 0;
+}
+
+body[data-page="legal/terms"] .page-heading {
+    margin-bottom: 1.25rem;
+}
+
+body[data-page="legal/terms"] .content-card,
+body[data-page="legal/terms"] .post-card,
+body[data-page="legal/terms"] .composer {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body[data-page="legal/terms"] .content-card:focus-within,
+body[data-page="legal/terms"] .composer:focus-within {
+    border-color: #c9bfff;
+}
+
+@media (max-width: 740px) {
+    body[data-page="legal/terms"] .page-heading {
+        margin-bottom: 1rem;
+    }
+}
+
+.policy-page { max-width: 760px; margin: 3rem auto; padding: 0 1rem 3rem; }
+.policy-page h1 { font-size: clamp(2rem,5vw,3rem); letter-spacing: -.04em; margin: .4rem 0 1.3rem; }
+.policy-page h2 { margin: 1.75rem 0 .5rem; font-size: 1.18rem; }
+.policy-page p { line-height: 1.75; margin: .35rem 0; }
+.policy-page footer { margin-top: 1.3rem; color: var(--brand); }

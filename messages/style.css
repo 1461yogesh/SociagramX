@@ -1,0 +1,52 @@
+/*
+ * SociagramX — messages page styles
+ * Page-specific layout rules live here.
+ * Shared tokens and common components are in ../../css/style.css where applicable.
+ */
+
+body[data-page="messages"] .main-column {
+    min-width: 0;
+}
+
+body[data-page="messages"] .page-heading {
+    margin-bottom: 1.25rem;
+}
+
+body[data-page="messages"] .content-card,
+body[data-page="messages"] .post-card,
+body[data-page="messages"] .composer {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body[data-page="messages"] .content-card:focus-within,
+body[data-page="messages"] .composer:focus-within {
+    border-color: #c9bfff;
+}
+
+@media (max-width: 740px) {
+    body[data-page="messages"] .page-heading {
+        margin-bottom: 1rem;
+    }
+}
+
+.message-thread { padding-inline-start: 1rem; }
+#message-thread-title { scroll-margin-top: 90px; }
+#message-thread-content {
+    max-height: 48vh;
+    overflow-y: auto;
+    overflow-anchor: none;
+    padding: .25rem;
+}
+.message-bubble { width: fit-content; max-width: 88%; border: 1px solid var(--line); }
+.message-bubble p { margin: 0 0 .25rem; }
+.message-bubble.outgoing { margin-left: auto !important; background: var(--surface2) !important; }
+.message-bubble small { display: block; }
+#message-send-form, #message-search-form { display: grid; gap: .65rem; margin-block: 1rem; }
+.message-layout :is(input,textarea) { width: 100%; min-width: 0; max-width: 100%; }
+#message-compose { min-height: 5rem; resize: vertical; }
+@media (max-width: 1100px) {
+    .message-layout { grid-template-columns: minmax(0,1fr); }
+    .message-list { border: 0; padding: 0; }
+    .message-thread { padding: 0; }
+    #message-conversations { max-height: 30vh; overflow: auto; }
+}

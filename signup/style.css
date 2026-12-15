@@ -1,0 +1,49 @@
+/*
+ * SociagramX — signup page styles
+ * Page-specific layout rules live here.
+ * Shared tokens and common components are in ../../css/style.css where applicable.
+ */
+
+body[data-page="signup"] .main-column {
+    min-width: 0;
+}
+
+body[data-page="signup"] .page-heading {
+    margin-bottom: 1.25rem;
+}
+
+body[data-page="signup"] .content-card,
+body[data-page="signup"] .post-card,
+body[data-page="signup"] .composer {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body[data-page="signup"] .content-card:focus-within,
+body[data-page="signup"] .composer:focus-within {
+    border-color: #c9bfff;
+}
+
+@media (max-width: 740px) {
+    body[data-page="signup"] .page-heading {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Authentication integration states */
+.captcha-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0.85rem 0 1rem;
+}
+#captcha-widget {
+    min-height: 0;
+}
+#auth-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+.notice[data-type="success"] {
+    border-color: rgba(22, 163, 74, 0.25);
+}

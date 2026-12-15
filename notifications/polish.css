@@ -1,0 +1,43 @@
+/*
+ * SociagramX — notifications visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="notifications"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="notifications"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="notifications"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="notifications"] .panel,
+body[data-page="notifications"] .content-card,
+body[data-page="notifications"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="notifications"] input:focus-visible,
+body[data-page="notifications"] textarea:focus-visible,
+body[data-page="notifications"] select:focus-visible,
+body[data-page="notifications"] button:focus-visible,
+body[data-page="notifications"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="notifications"] *,
+    body[data-page="notifications"] *::before,
+    body[data-page="notifications"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

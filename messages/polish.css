@@ -1,0 +1,43 @@
+/*
+ * SociagramX — messages visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="messages"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="messages"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="messages"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="messages"] .panel,
+body[data-page="messages"] .content-card,
+body[data-page="messages"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="messages"] input:focus-visible,
+body[data-page="messages"] textarea:focus-visible,
+body[data-page="messages"] select:focus-visible,
+body[data-page="messages"] button:focus-visible,
+body[data-page="messages"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="messages"] *,
+    body[data-page="messages"] *::before,
+    body[data-page="messages"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

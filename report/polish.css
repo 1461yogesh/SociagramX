@@ -1,0 +1,43 @@
+/*
+ * SociagramX — report visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="report"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="report"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="report"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="report"] .panel,
+body[data-page="report"] .content-card,
+body[data-page="report"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="report"] input:focus-visible,
+body[data-page="report"] textarea:focus-visible,
+body[data-page="report"] select:focus-visible,
+body[data-page="report"] button:focus-visible,
+body[data-page="report"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="report"] *,
+    body[data-page="report"] *::before,
+    body[data-page="report"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
