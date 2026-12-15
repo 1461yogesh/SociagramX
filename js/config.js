@@ -8,7 +8,7 @@
 (() => {
     const config = window.SOCIOGRAMX_CONFIG = {
         SUPABASE_URL: "https://lmrjtfotscgeowydlyjg.supabase.co",
-        SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+        SUPABASE_ANON_KEY: "sb_publishable_Cm3zYaSWYbDWbxQbyt_eWg_4MxeOQIz",
         TURNSTILE_SITE_KEY: "0x4AAAAAAFaOoPdWiz-95oPY",
         DEMO_MODE: false
     };
