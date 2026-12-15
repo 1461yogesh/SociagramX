@@ -1,0 +1,43 @@
+/*
+ * SociagramX — chat visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="chat"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="chat"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="chat"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="chat"] .panel,
+body[data-page="chat"] .content-card,
+body[data-page="chat"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="chat"] input:focus-visible,
+body[data-page="chat"] textarea:focus-visible,
+body[data-page="chat"] select:focus-visible,
+body[data-page="chat"] button:focus-visible,
+body[data-page="chat"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="chat"] *,
+    body[data-page="chat"] *::before,
+    body[data-page="chat"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

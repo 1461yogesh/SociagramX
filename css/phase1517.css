@@ -1,0 +1,15 @@
+/* Phases 15–17: functional accessibility and small-screen safety, not a redesign. */
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid var(--brand, #7457f5);
+  outline-offset: 3px;
+}
+:where(.main-column, .content-card, .panel, .post-card) { min-width: 0; }
+:where(.post-caption, .comment-row, .panel, .person-row) { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  :where(.content-card, .post-card, .panel) { max-width: 100%; }
+  :where(input, textarea, select) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

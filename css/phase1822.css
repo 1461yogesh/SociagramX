@@ -1,0 +1,14 @@
+/* Phase 18–22 enhancements. Existing SociagramX visual design remains unchanged. */
+.sgx-phase-section { margin-block: 1rem; min-width: 0; }
+.sgx-phase-section h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.sgx-phase-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
+.sgx-phase-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+.sgx-report-history { display: grid; gap: .15rem; min-width: 0; }
+.sgx-report-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; padding: .8rem 0; border-bottom: 1px solid rgba(128,128,128,.16); }
+.sgx-report-row:last-child { border-bottom: 0; }
+.sgx-report-main { min-width: 0; overflow-wrap: anywhere; }
+.sgx-report-main > a, .sgx-report-main > strong { font-weight: 600; text-decoration: none; }
+.sgx-report-reason { margin: .25rem 0; white-space: normal; overflow-wrap: anywhere; }
+.sgx-report-status { flex-shrink: 0; border: 1px solid currentColor; border-radius: 999px; padding: .15rem .5rem; font-size: .72rem; font-weight: 600; text-transform: capitalize; }
+.sgx-report-status.pending, .sgx-report-status.unknown { opacity: .7; }
+@media (max-width: 420px) { .sgx-report-row { flex-direction: column; gap: .4rem; } }

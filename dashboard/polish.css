@@ -1,0 +1,43 @@
+/*
+ * SociagramX — dashboard visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="dashboard"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="dashboard"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="dashboard"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="dashboard"] .panel,
+body[data-page="dashboard"] .content-card,
+body[data-page="dashboard"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="dashboard"] input:focus-visible,
+body[data-page="dashboard"] textarea:focus-visible,
+body[data-page="dashboard"] select:focus-visible,
+body[data-page="dashboard"] button:focus-visible,
+body[data-page="dashboard"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="dashboard"] *,
+    body[data-page="dashboard"] *::before,
+    body[data-page="dashboard"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

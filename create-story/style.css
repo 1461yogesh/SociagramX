@@ -1,0 +1,30 @@
+/*
+ * SociagramX — create-story page styles
+ * Page-specific layout rules live here.
+ * Shared tokens and common components are in ../../css/style.css where applicable.
+ */
+
+body[data-page="create-story"] .main-column {
+    min-width: 0;
+}
+
+body[data-page="create-story"] .page-heading {
+    margin-bottom: 1.25rem;
+}
+
+body[data-page="create-story"] .content-card,
+body[data-page="create-story"] .post-card,
+body[data-page="create-story"] .composer {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body[data-page="create-story"] .content-card:focus-within,
+body[data-page="create-story"] .composer:focus-within {
+    border-color: #c9bfff;
+}
+
+@media (max-width: 740px) {
+    body[data-page="create-story"] .page-heading {
+        margin-bottom: 1rem;
+    }
+}

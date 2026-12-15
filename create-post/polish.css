@@ -1,0 +1,43 @@
+/*
+ * SociagramX — create-post visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="create-post"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="create-post"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="create-post"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="create-post"] .panel,
+body[data-page="create-post"] .content-card,
+body[data-page="create-post"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="create-post"] input:focus-visible,
+body[data-page="create-post"] textarea:focus-visible,
+body[data-page="create-post"] select:focus-visible,
+body[data-page="create-post"] button:focus-visible,
+body[data-page="create-post"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="create-post"] *,
+    body[data-page="create-post"] *::before,
+    body[data-page="create-post"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,18 @@
+/* Relationship list polish */
+.relationship-card { min-width: 0; }
+.relationship-toolbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+.relationship-search { display:flex; align-items:center; gap:.6rem; width:min(100%, 440px); padding:.65rem .85rem; border:1px solid var(--border, #e5e7eb); border-radius:12px; }
+.relationship-search input { width:100%; min-width:0; color:inherit; background:transparent; border:0; outline:0; }
+.relationship-count { color:var(--muted, #6b7280); font-size:.9rem; white-space:nowrap; }
+.relationship-person { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--border, #ececf2); }
+.relationship-person:last-child { border-bottom:0; }
+.relationship-person-link { display:flex; align-items:center; gap:.8rem; min-width:0; flex:1; color:inherit; text-decoration:none; }
+.relationship-person-link .avatar { flex:0 0 auto; }
+.relationship-person .person-info { display:flex; flex-direction:column; min-width:0; gap:.2rem; }
+.relationship-person .person-info strong,.person-handle,.person-bio { overflow-wrap:anywhere; }
+.person-handle,.person-bio { font-size:.88rem; color:var(--muted, #6b7280); }
+.relationship-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; }
+.relationship-empty { text-align:center; padding:2.5rem 1rem; }
+.relationship-empty h2 { margin:.6rem 0; }
+.relationship-empty p { color:var(--muted, #6b7280); }
+@media(max-width:600px) { .relationship-toolbar { align-items:stretch; flex-direction:column; } .relationship-search { width:auto; } .relationship-person { align-items:flex-start; flex-direction:column; } .relationship-actions { width:100%; justify-content:flex-start; padding-left:3.6rem; } }

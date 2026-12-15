@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-verifying>
+ <head>
+  <style>
+    html[data-verifying] body { display: none !important; }
+    html[data-verifying]::before {
+      content: "Checking your session…";
+      display: block;
+      padding: 12vh 1rem;
+      text-align: center;
+      font: 16px system-ui, sans-serif;
+    }
+  </style>
+  <noscript><style>html[data-verifying]::before { content: "Enable JavaScript to sign in."; }</style></noscript>
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../assets/icons/sociagramx-192.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#7457f5" name="theme-color"/>
+  <meta content="SociagramX &mdash; connect, create, and discover." name="description"/>
+  <title>Follow Requests · SociagramX</title>
+  <link href="../css/style.css" rel="stylesheet"/>
+  <link href="../css/polish.css" rel="stylesheet"/>
+  <script defer="" src="../js/config.js">
+  </script>
+  <script defer src="../js/session.js"></script>
+  <script defer src="../js/live-refresh.js"></script>
+  <script defer="" src="../js/utils.js">
+  </script>
+  <script defer="" src="../js/api.js">
+  </script>
+  <script defer="" src="../js/app.js">
+  </script>
+     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="relationship.css">
+    <script defer src="../js/auth.js"></script>
+  <script defer src="../js/pwa.js"></script>
+  <link rel="stylesheet" href="../css/phase1517.css" />
+  <link rel="stylesheet" href="../css/experience.css">
+  <script defer src="../js/experience.js"></script>
+  <script src="../js/studio.js"></script>
+  <link rel="stylesheet" href="../css/studio.css">
+  <link rel="stylesheet" href="../css/v3.css">
+  <script defer src="../js/v3.js"></script>
+</head>
+ <body data-page="follow-requests">
+  <header class="topbar">
+   <a class="brand" href="../dashboard/">
+    <span class="mark">
+     S
+    </span>
+    Sociagram
+    <span>
+     X
+    </span>
+   </a>
+   <label class="top-search">
+    &telrec;
+    <input aria-label="Search" id="global-search" placeholder="Search people, posts, tags&hellip;"/>
+   </label>
+   <div class="top-actions">
+    <button class="icon-btn" data-theme="" title="Toggle theme">
+     ☾
+    </button>
+    <a class="icon-btn hide-mobile" href="../notifications/">
+     ♧
+    </a>
+    <a href="../profile/">
+     <img data-current-user-avatar alt="Profile" class="avatar" src="../assets/avatars/default.svg"/>
+    </a>
+   </div>
+  </header>
+  <div class="layout">
+   <aside class="sidebar">
+    <div class="nav-card">
+     <a class="nav-link" href="../dashboard/">
+      <span class="nav-icon">
+       ⌂
+      </span>
+      Home
+     </a>
+     <a class="nav-link" href="../explore/">
+      <span class="nav-icon">
+       &telrec;
+      </span>
+      Explore
+     </a>
+     <a class="nav-link" href="../reels/">
+      <span class="nav-icon">
+       ▷
+      </span>
+      Reels
+     </a>
+     <a class="nav-link" href="../messages/">
+      <span class="nav-icon">
+       ✉
+      </span>
+      Messages
+     </a>
+     <a class="nav-link" href="../notifications/">
+      <span class="nav-icon">
+       ♧
+      </span>
+      Alerts
+     </a>
+     <a class="nav-link" href="../bookmarks/">
+      <span class="nav-icon">
+       ▣
+      </span>
+      Saved
+     </a>
+     <a class="nav-link" href="../profile/">
+      <span class="nav-icon">
+       ◉
+      </span>
+      Profile
+     </a>
+     <a class="nav-link" href="../settings/">
+      <span class="nav-icon">
+       ⚙
+      </span>
+      Settings
+     </a>
+     <a class="nav-link" href="../follow-requests/">Follow Requests</a>
+     <a class="btn sidebar-cta" href="../create-post/">
+      ＋ Create post
+     </a>
+    </div>
+    <div class="footer-links">
+     &copy; 2026 SociagramX
+     <br/>
+     <a href="../legal/terms/">
+      Terms
+     </a>
+     &middot;
+     <a href="../legal/privacy/">
+      Privacy
+     </a>
+     &middot;
+     <a href="../report/">
+      Safety
+     </a>
+    </div>
+   </aside>
+   <main class="main-column">
+    <div class="page-heading">
+     <div>
+      <div class="eyebrow">
+       SOCIAGRAMX COMMUNITY
+      </div>
+      <h1>Follow Requests</h1>
+      <p class="subheading">
+       Review who can follow your private account.
+      </p>
+     </div>
+    </div>
+    <section class="content-card relationship-card">
+      <div class="relationship-toolbar"><label class="relationship-search"><span aria-hidden="true">⌕</span><input type="search" data-request-search placeholder="Search people…" aria-label="Search people"></label><span class="relationship-count" data-request-count>Loading…</span></div>
+      <div class="people-list" data-request-list aria-live="polite"><p class="muted">Loading requests…</p></div>
+    </section>
+   </main>
+   <aside class="right-column">
+    <section class="panel">
+     <div class="section-top">
+      <h2>
+       Your profile
+      </h2>
+      <a href="../settings-profile/">
+       Edit
+      </a>
+     </div>
+     <div class="profile-mini" data-current-user-card>
+      <img alt="" class="avatar" data-current-user-avatar data-current-avatar src="../assets/avatars/default.svg" loading="lazy"/>
+      <div><b data-current-user-name data-current-name>Loading profile…</b><div class="muted tiny" data-current-username data-current-handle>Loading…</div></div>
+     </div>
+     <p class="muted tiny" data-current-bio>Loading profile details…</p>
+     <div class="sgx-profile-stats"><span><b data-current-posts>—</b> posts</span><span><b data-current-followers>—</b> followers</span><span><b data-current-following>—</b> following</span></div>
+    </section>
+    <section class="panel">
+     <div class="section-top">
+      <h2>
+       Who to follow
+      </h2>
+      <a href="../explore/">
+       See all
+      </a>
+     </div>
+     <div class="suggestions-list" data-follow-suggestions aria-live="polite"><p class="muted tiny" role="status">Loading requests…</p></div>
+    </section>
+    <section class="panel">
+     <div class="section-top">
+      <h2>
+       Trending topics
+      </h2>
+      <a href="../explore/">
+       Explore
+      </a>
+     </div>
+     <div class="sgx-trend-list" data-trending-list aria-live="polite"><p class="muted tiny" role="status">Loading trending topics…</p></div>
+    </section>
+   </aside>
+  </div>
+  <nav class="mobile-nav">
+   <a class="" href="../dashboard/">
+    <span>
+     ⌂
+    </span>
+    Home
+   </a>
+   <a class="" href="../explore/">
+    <span>
+     &telrec;
+    </span>
+    Explore
+   </a>
+   <a class="" href="../reels/">
+    <span>
+     ▷
+    </span>
+    Reels
+   </a>
+   <a class="" href="../messages/">
+    <span>
+     ✉
+    </span>
+    Messages
+   </a>
+   <a class="" href="../notifications/">
+    <span>
+     ♧
+    </span>
+    Alerts
+   </a>
+  </nav>
+  <div class="toast">
+  </div>
+     <script defer src="script.js"></script>
+  <script defer src="../js/global-shell.js"></script>
+</body>
+</html>

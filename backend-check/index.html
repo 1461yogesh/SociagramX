@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-verifying>
+<head>
+  <style>
+    html[data-verifying] body { display: none !important; }
+    html[data-verifying]::before {
+      content: "Checking your session…";
+      display: block;
+      padding: 12vh 1rem;
+      text-align: center;
+      font: 16px system-ui, sans-serif;
+    }
+  </style>
+  <noscript><style>html[data-verifying]::before { content: "Enable JavaScript to sign in."; }</style></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend diagnostics · SociagramX</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/polish.css">
+  
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/session.js"></script>
+  <script defer src="diagnostics.js"></script>
+  <script defer src="write-test.js"></script>
+  <script defer src="account-check.js"></script>
+  <style>
+    .account-test { border:1px solid var(--border,#ddd); padding:18px; border-radius:18px; margin:24px 0; }
+    .account-test input { width:100%; box-sizing:border-box; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:12px; padding:12px; margin:8px 0 12px; }
+    .account-test p { overflow-wrap:anywhere; line-height:1.5; }
+    .diagnostics { max-width: 850px; margin: 40px auto; padding: 24px; }
+    .diagnostic-row { display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--border, #ddd); }
+    .diagnostic-status { min-width:100px; font-weight:700; }
+    .diagnostic-detail { overflow-wrap:anywhere; }
+    .status-pass { color:#16803d; }
+    .status-warn { color:#9a6700; }
+    .status-fail { color:#c62828; }
+    .diagnostic-note { margin-top:18px; }
+  </style>
+  <script defer src="../js/auth.js"></script>
+  <script src="../js/studio.js"></script>
+  <link rel="stylesheet" href="../css/studio.css">
+</head>
+<body data-page="backend-check">
+  <main class="diagnostics content-card">
+    <a href="../dashboard/">← Back to SociagramX</a> <button type="button" class="btn secondary small" data-logout>Log out</button><p id="notice" role="status"></p>
+    <h1>Backend diagnostics</h1>
+    <p class="muted">Run checks reads your session, table access and bucket settings. It does not write data.</p>
+    <button class="btn" id="run-checks" type="button">Run checks</button>
+    <div id="diagnostic-results" aria-live="polite" class="diagnostic-note">
+      <p>Press “Run checks” to test local configuration, authentication, table access, and media-bucket access.</p>
+    </div>
+    <section class="account-test" aria-labelledby="access-title">
+      <h2 id="access-title">Cross-account check</h2>
+      <p>Use two test accounts. Start with a private account that has a photo post, a reel and an active story. Leave the field empty for your own baseline. Then sign in as the viewer and enter the private account's username.</p>
+      <form id="access-form">
+        <label for="access-name">Private account username</label>
+        <input id="access-name" placeholder="@username or blank for my account" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button id="access-run" type="submit" class="btn">Check access</button>
+      </form>
+      <p class="muted tiny">Read only. Repeat after requesting, approval and blocking. For the chat check, send a harmless image from the private account to the viewer first. Read receipts stay unchanged.</p>
+      <div id="access-results" aria-live="polite"></div>
+      <button class="btn secondary small" id="access-save" type="button" disabled>Save access report</button>
+    </section>
+    <section class="diagnostic-note" aria-labelledby="test-title">
+      <h2 id="test-title">Test writes</h2>
+      <p>Use a test account. A temporary post, like, comment and bookmark roll back together. On verified private storage, a tiny PNG is uploaded, read and deleted separately. Keep this page open until cleanup finishes.</p>
+      <button type="button" class="btn" id="write-check">Run write test</button>
+      <button type="button" class="btn secondary" id="save-report">Save report</button>
+      <div id="write-results" aria-live="polite"></div>
+    </section>
+    <p class="muted tiny diagnostic-note">Never share screenshots containing private user data. This page does not display your publishable key or session token.</p>
+  </main>
+  <script defer src="../js/global-shell.js"></script>
+</body>
+</html>

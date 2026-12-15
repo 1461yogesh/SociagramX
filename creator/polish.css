@@ -1,0 +1,43 @@
+/*
+ * SociagramX — creator visual polish
+ * Small, page-specific premium refinements.
+ * Keep this file separate so this page can be themed independently.
+ */
+
+body[data-page="creator"] .page-heading h1 {
+    letter-spacing: -0.045em;
+}
+
+body[data-page="creator"] .btn {
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+body[data-page="creator"] .btn:hover {
+    filter: brightness(1.035);
+    transform: translateY(-1px);
+}
+
+body[data-page="creator"] .panel,
+body[data-page="creator"] .content-card,
+body[data-page="creator"] .post-card {
+    box-shadow: 0 10px 30px rgba(35, 24, 80, 0.045);
+}
+
+body[data-page="creator"] input:focus-visible,
+body[data-page="creator"] textarea:focus-visible,
+body[data-page="creator"] select:focus-visible,
+body[data-page="creator"] button:focus-visible,
+body[data-page="creator"] a:focus-visible {
+    outline: 3px solid rgba(116, 87, 245, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="creator"] *,
+    body[data-page="creator"] *::before,
+    body[data-page="creator"] *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

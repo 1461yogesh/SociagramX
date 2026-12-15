@@ -1,0 +1,17 @@
+/* SociagramX — landing page finishing touches */
+.landing-page a:focus-visible{outline:3px solid #b9a4ff;outline-offset:4px}
+.landing-page .visual-card{will-change:transform}
+.landing-page .visual-back{animation:float-back 7s ease-in-out infinite}
+.landing-page .visual-front{animation:float-front 8s ease-in-out infinite}
+@keyframes float-back{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes float-front{0%,100%{translate:0 0}50%{translate:0 9px}}
+@media(prefers-reduced-motion:reduce){.landing-page .visual-card{animation:none}}
+@media (max-width: 375px) {
+    .landing-header { gap: 6px; padding-inline: 10px; }
+    .landing-header .brand { gap: 5px; font-size: 16px; }
+    .landing-header-actions .button { padding-inline: 7px; }
+}
+@media (max-width: 375px) {
+    .landing-visual { overflow: clip; }
+    .visual-glow { max-width: 100%; }
+}
