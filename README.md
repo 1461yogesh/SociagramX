@@ -1,3 +1,5 @@
+![SociagramX project banner](assets/project-banner.svg)
+
 <div align="center">
   <h1>🌐 SociagramX</h1>
   <p><strong>A social space to share moments, discover people, and stay connected.</strong></p>
