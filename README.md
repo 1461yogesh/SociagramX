@@ -8,9 +8,7 @@
     <img src="https://img.shields.io/badge/Backend-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
     <img src="https://img.shields.io/badge/Status-In%20Development-8B5CF6?style=for-the-badge" alt="In development" />
   </p>
-  <p>
-    <a href="https://sociagramx.netlify.app/">Open the SociagramX deployment ↗</a>
-  </p>
+  
 </div>
 
 ---
